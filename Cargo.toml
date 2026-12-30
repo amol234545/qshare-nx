@@ -1,0 +1,31 @@
+[package]
+name = "qshare-nx"
+authors = ["aarch64-switch-rs authors"]
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+embedded-graphics = "0.8"
+embedded-term = { git = "https://github.com/rcore-os/embedded-term", rev = "ce0fc1b30a883dba95f7d6ef794699100f178bd6", default-features = false }
+nx = { git = "https://github.com/aarch64-switch-rs/nx", features=["services", "input", "fs", "socket", "vty", "gpu", "rand"] }
+simple-dns = { version = "0.13", default-features = false, features = ["alloc"] }
+base64 = { version = "0.23.1", default-features = false, features = ["alloc"] }
+p256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "ecdh"] }
+hkdf = { version = "0.12", default-features = false }
+sha2 = { version = "0.10", default-features = false }
+aes = { version = "0.8", default-features = false }
+cbc = { version = "0.1", features = ["alloc", "block-padding"], default-features = false }
+hmac = { version = "0.12", default-features = false }
+
+prost = { version = "0.13", default-features = false, features = ["derive"] }
+
+[build-dependencies]
+prost-build = "0.13"
+
+[package.metadata.nx.nro]
+# Optional: uncomment and point to valid relative paths if you want a custom icon or RomFS
+# romfs = "romfs_dir"
+# icon = "icon.jpg"
+nacp = { default_name = "qshare-nx", default_author = "aarch64-switch-rs authors", version = "0.1.0" }
+[patch."https://github.com/aarch64-switch-rs/nx"]
+nx = { path = "vendor/nx" }
